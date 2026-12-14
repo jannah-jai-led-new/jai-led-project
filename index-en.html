@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jannah Éclairage Architectural Intelligent (JAI-LED) | Éclairage innovant</title>
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --navy: #0A1628;
+      --silver: #C0C0C0;
+      --bg: #071421;
+      --card: rgba(10, 22, 40, 0.82);
+      --muted: #dfe7ef;
+      --soft: #aab8c7;
+      --line: rgba(212,175,55,0.4);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif; background: linear-gradient(180deg, #06111d 0%, #0A1628 100%); color: #f5f7fa; line-height: 1.8;
+    }
+    a { color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 18px 80px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(10, 22, 40, 0.8); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--gold); }
+    .brand-mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold), #f2d57b); color: var(--navy); font-weight: 900; }
+    .lang { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lang a { text-decoration: none; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--silver); background: rgba(255,255,255,0.02); }
+    .lang a.active, .lang a:hover { background: rgba(212,175,55,0.12); color: var(--gold); border-color: var(--gold); }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(10,22,40,0.86)); border: 1px solid var(--line); border-radius: 24px; padding: 30px; }
+    .hero img { width: 100%; border-radius: 22px; border: 1px solid var(--line); background: #020b12; object-fit: cover; min-height: 300px; }
+    h1, h2, h3 { margin: 0 0 12px; }
+    .eyebrow { color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-size: 12px; font-weight: bold; }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.2; color: var(--gold); }
+    .subtitle { color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .button { display: inline-block; text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 700; border: 1px solid var(--gold); transition: 0.2s ease; }
+    .button.primary { background: var(--gold); color: var(--navy); }
+    .button.secondary { background: transparent; color: var(--gold); }
+    .button:hover { transform: translateY(-1px); }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 18px; margin-top: 24px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; text-align: center; }
+    .stat strong { display: block; font-size: 1.6rem; color: var(--gold); margin-bottom: 6px; }
+    .section { margin-top: 28px; background: rgba(10, 22, 40, 0.82); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .section h2 { color: var(--gold); font-size: clamp(1.5rem, 2vw, 2rem); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; padding: 18px; }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    .phase { display: grid; grid-template-columns: repeat(3, minmax(200px, 1fr)); gap: 16px; margin-top: 18px; }
+    .phase-item { background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .phase-item .num { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 800; border-radius: 999px; padding: 6px 10px; margin-bottom: 10px; }
+    .product-grid { display: grid; grid-template-columns: repeat(5, minmax(170px, 1fr)); gap: 18px; margin-top: 18px; }
+    .product { background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .product h3 { color: var(--gold); font-size: 1.1rem; margin: 10px 0 6px; }
+    .machine-list { display: grid; grid-template-columns: repeat(3, minmax(210px, 1fr)); gap: 18px; margin-top: 18px; }
+    .machine { background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .machine h3 { color: var(--gold); margin-bottom: 8px; }
+    .machine p { margin: 0; color: var(--muted); }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info { color: var(--muted); }
+    .info strong { color: #fff; }
+    .label { color: var(--gold); font-weight: bold; }
+    footer { text-align: center; color: var(--silver); padding: 30px 10px 10px; }
+    @media (max-width: 900px) { .hero, .grid-2, .contact, .product-grid, .machine-list, .phase, .stats { grid-template-columns: 1fr; } .hero { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand"><div class="brand-mark">J</div><span>Jannah Éclairage Architectural Intelligent (JAI-LED)</span></div>
+      <div class="lang">
+        <a href="index.html">العربية</a>
+        <a href="index-fr.html" class="active">Français</a>
+        <a href="index-en.html">English</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Jannah Éclairage Architectural Intelligent (JAI-LED)</div>
+        <h1>Éclairage algérien innovant, fiable et pensé pour l'avenir</h1>
+        <p class="subtitle">Identité officielle du projet : Jannah Éclairage Architectural Intelligent (JAI-LED) • jannah.jai.led@gmail.com • Cité des Douaniers, Bt. C N°34, Mohammadia, Alger, Algérie.</p>
+        <div class="cta-row">
+          <a href="#produits" class="button primary">Produits de phase 1</a>
+          <a href="#contact" class="button secondary">Contact</a>
+        </div>
+      </div>
+      <img src="workshop.jpg" alt="JAI-LED" />
+    </section>
+
+    <div class="stats">
+      <div class="stat"><strong>7 075 642</strong><span>DZD</span></div>
+      <div class="stat"><strong>3</strong><span>phases</span></div>
+      <div class="stat"><strong>1 + 1 + 10</strong><span>équipe du projet</span></div>
+      <div class="stat"><strong>3 000</strong><span>unités pendant le premier mois et demi</span></div>
+    </div>
+
+    <section class="section" id="produits">
+      <h2>Produit de lancement et fondements de la phase 1</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p class="label">Spot encastré plat COB</p>
+          <ul>
+            <li>12W et 6W</li>
+            <li>Ø75 mm de découpe</li>
+            <li>Angle de faisceau 36°</li>
+            <li>CRI &gt; 80</li>
+            <li>Carte de commande séparée et remplaçable, conçue pour protéger contre les variations de tension</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="label">Types de produits</p>
+          <ul>
+            <li>Spot encastré plat</li>
+            <li>Spot apparent</li>
+            <li>Spot à lentille convexe</li>
+            <li>Types extérieurs IP65</li>
+            <li>Luminaires intelligents avec détecteur de mouvement et gradation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Phases de développement</h2>
+      <div class="phase">
+        <div class="phase-item">
+          <div class="num">Phase 1</div>
+          <h3>Spots encastrés</h3>
+          <p>Spot encastré plat COB 6W/12W, orienté vers les projets résidentiels et commerciaux.</p>
+        </div>
+        <div class="phase-item">
+          <div class="num">Phase 2</div>
+          <h3>Panneaux LED + spot encastré au sol</h3>
+          <p>Panneaux LED ronds et 60×60, spot au sol rond, et circuits de commande vendus comme pièces de rechange.</p>
+        </div>
+        <div class="phase-item">
+          <div class="num">Phase 3</div>
+          <h3>Projecteurs et éclairage public</h3>
+          <p>Élargissement vers les projecteurs et l'éclairage public pour les infrastructures et aménagements majeurs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Capacité industrielle</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p class="label">Équipe</p>
+          <ul>
+            <li>Promoteur / gestionnaire de production</li>
+            <li>1 technicien électricien</li>
+            <li>10 ouvriers</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="label">Système de travail</p>
+          <ul>
+            <li>Travail en trois équipes</li>
+            <li>Pause obligatoire de 15 minutes après chaque deux heures de travail</li>
+            <li>Vitesse de production : 3 000 unités durant le premier mois et demi</li>
+            <li>Cible première année : 60 000 unités</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Services</h2>
+      <div class="card">
+        <ul>
+          <li>Maintenance après-vente</li>
+          <li>Approvisionnement et installation pour des projets d'éclairage</li>
+          <li>Vente de pièces de rechange : circuits de commande et modules LED</li>
+          <li>Service de retours : les unités endommagées, y compris celles endommagées pendant le transport, sont inspectées, entièrement renouvelées (boîtier et composants), puis revendue comme reconditionnée ; les unités irréparables sont recyclées.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Marchés et export</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p class="label">Déploiement national</p>
+          <ul>
+            <li>Centre : Alger et ses banlieues industrielles</li>
+            <li>Puis l'Est</li>
+            <li>Puis le marché national</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="label">Vision export</p>
+          <ul>
+            <li>Mauritanie</li>
+            <li>Côte d'Ivoire</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Machines de lancement</h2>
+      <div class="machine-list">
+        <div class="machine"><h3>Bain d'étain</h3><p>Pour le brasage des cartes et l'assemblage électronique.</p></div>
+        <div class="machine"><h3>Machine de marquage laser à fibre</h3><p>Pour la personnalisation et le suivi des produits.</p></div>
+        <div class="machine"><h3>Machine de nettoyage des cartes — Automatic PCB Lead Cutting Machine, Model ZB-200E</h3><p>Coupe les dépassements de broches sur les cartes après le bain de soudure.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact officiel</h2>
+      <div class="contact">
+        <div class="card info">
+          <p><span class="label">Email :</span> jannah.jai.led@gmail.com</p>
+          <p><span class="label">Adresse :</span> Cité des Douaniers, Bt. C N°34, Mohammadia, Alger, Algérie.</p>
+        </div>
+        <div class="card info">
+          <p><span class="label">Projet :</span> Jannah Éclairage Architectural Intelligent (JAI-LED)</p>
+          <p><span class="label">Mission :</span> produire une gamme d’éclairage fiable, performante et adaptée au marché national.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Jannah Éclairage Architectural Intelligent (JAI-LED) • Éclairage algérien conçu pour le marché de demain.</p>
+  </footer>
+</body>
+</html>
